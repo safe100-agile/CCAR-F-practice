@@ -1,24 +1,18 @@
+"""MCP server. Offers two tools (lookup_order, start_return) to any MCP client.
+It prints nothing: it waits for a client. Test it with mcp_client.py."""
 import json
+from pathlib import Path
 from mcp.server import MCPServer
+from orders_data import ORDERS
 
 server = MCPServer("shopassist")
 
-ORDERS = {
-    "ORD-12345678": {
-        "item": "jacket",
-        "status": "delivered",
-        "delivered_days_ago": 20,
-    },
-    "ORD-87654321": {
-        "item": "lamp",
-        "status": "delivered",
-        "delivered_days_ago": 45,
-    },
-}
+TRACE = Path(__file__).parent / ".trace" / "trace.jsonl"
 
 
 def log(tool, order_id):
-    with open(".trace/trace.jsonl", "a") as f:
+    TRACE.parent.mkdir(exist_ok=True)
+    with open(TRACE, "a") as f:
         f.write(json.dumps({"event": "tool", "tool": tool,
                             "order_id": order_id}) + "\n")
 
@@ -40,6 +34,8 @@ def start_return(order_id: str) -> dict:
     window. Returns the return label number."""
     log("start_return", order_id)
     order = ORDERS.get(order_id)
+    if order is None:
+        return {"found": False, "message": "No order with this ID."}
     if order["delivered_days_ago"] > 30:
         return {
             "isError": True,

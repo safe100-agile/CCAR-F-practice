@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "po": {
+      "command": "python",
+      "args": ["po_server.py"]
+    },
+    "inventory": {
+      "command": "python",
+      "args": ["inventory_server.py"]
+    }
+  }
+}

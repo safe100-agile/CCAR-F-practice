@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-load_dotenv()
+load_dotenv(override=True)
 client = Anthropic()
 app = FastAPI()
 
@@ -39,3 +39,9 @@ def chat(body: ChatIn):
 
 
 app.mount("/", StaticFiles(directory="static", html=True))
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, port=8000)

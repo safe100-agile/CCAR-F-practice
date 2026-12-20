@@ -1,0 +1,7 @@
+{"tool": "list_purchase_orders", "vendor_id": "V-ACME", "po_number": null}
+{"tool": "get_purchase_order", "vendor_id": "V-ACME", "po_number": "PO-1001"}
+{"tool": "get_purchase_order", "vendor_id": "V-ACME", "po_number": "PO-1002"}
+{"tool": "acknowledge_purchase_order", "vendor_id": "V-ACME", "po_number": "PO-1001"}
+{"tool": "list_purchase_orders", "vendor_id": "V-ACME", "po_number": null}
+{"tool": "list_purchase_orders", "vendor_id": "V-BOLT", "po_number": null}
+{"tool": "get_purchase_order", "vendor_id": "V-BOLT", "po_number": "PO-2001"}
